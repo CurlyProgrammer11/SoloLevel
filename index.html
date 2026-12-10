@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SoloLevel — a Solo Leveling inspired productivity and habit tracker.">
+  <meta name="theme-color" content="#05060d">
+  <title>SoloLevel — Hunter System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true">
+    <div class="backdrop__glow backdrop__glow--purple"></div>
+    <div class="backdrop__glow backdrop__glow--blue"></div>
+    <div class="backdrop__grid"></div>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="SoloLevel home">
+      <span class="brand__mark" aria-hidden="true"><span>SL</span></span>
+      <span class="brand__text">
+        <span class="brand__title">SOLO<em>LEVEL</em></span>
+        <span class="brand__sub">Hunter Association System</span>
+      </span>
+    </a>
+    <div class="system-status">
+      <span class="system-status__dot" aria-hidden="true"></span>
+      <span>System online</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="panel profile-panel" aria-labelledby="profileHeading">
+      <h2 id="profileHeading" class="sr-only">Player profile</h2>
+
+      <div class="profile-top">
+        <div class="sigil" aria-hidden="true">
+          <span class="sigil__ring"></span>
+          <span id="hunterSigil" class="sigil__letter">H</span>
+        </div>
+        <div class="identity">
+          <label class="eyebrow" for="hunterName">Hunter</label>
+          <input id="hunterName" class="hunter-name" type="text" maxlength="24"
+                 autocomplete="off" spellcheck="false" value="Hunter" aria-label="Hunter name">
+          <p class="rank">
+            <span id="rankName">E-Rank</span>
+            <span class="rank__dot" aria-hidden="true">&#9670;</span>
+            <span id="rankTitle">Awakened</span>
+          </p>
+        </div>
+        <div class="level-block">
+          <span class="eyebrow">Level</span>
+          <span id="levelValue" class="level-value">1</span>
+        </div>
+      </div>
+
+      <div class="xp-section">
+        <div class="xp-meta">
+          <span class="eyebrow">Experience</span>
+          <span id="xpText" class="xp-meta__value">0 / 100 XP</span>
+        </div>
+        <div id="xpProgress" class="bar bar--xp" role="progressbar"
+             aria-label="Experience toward next level"
+             aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="xpBar" class="bar__fill"></div>
+        </div>
+        <p id="xpRemaining" class="hint">100 XP to Level 2</p>
+      </div>
+
+      <dl class="stats">
+        <div class="stat">
+          <dt>Total XP</dt>
+          <dd id="totalXp">0</dd>
+        </div>
+        <div class="stat">
+          <dt title="Complete at least one quest per day">Streak</dt>
+          <dd id="streakValue">0 days</dd>
+        </div>
+        <div class="stat">
+          <dt>Cleared</dt>
+          <dd id="clearedToday">0 / 5</dd>
+        </div>
+      </dl>
+
+      <blockquote class="quote">
+        &ldquo;I alone level up.&rdquo;
+        <cite>&mdash; The System</cite>
+      </blockquote>
+    </aside>
+
+    <section class="panel quest-panel" aria-labelledby="questHeading">
+      <header class="board-head">
+        <div>
+          <p class="eyebrow">Daily quest log</p>
+          <h1 id="questHeading">Today's Quests</h1>
+        </div>
+        <time id="todayDate" class="date-chip">Today</time>
+      </header>
+
+      <div id="clearTrack" class="clear-track">
+        <div class="clear-track__top">
+          <span id="clearLabel">0 of 5 quests cleared</span>
+          <span id="clearStatus" class="clear-track__status">Daily quest in progress</span>
+        </div>
+        <div id="clearProgress" class="bar bar--clear" role="progressbar"
+             aria-label="Daily quests cleared"
+             aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
+          <div id="clearBar" class="bar__fill"></div>
+        </div>
+      </div>
+
+      <ul id="questList" class="quest-list" aria-label="Daily quests"></ul>
+
+      <form id="questForm" class="quest-form">
+        <div class="field field--grow">
+          <label class="sr-only" for="questTitle">New quest name</label>
+          <input id="questTitle" type="text" maxlength="60"
+                 placeholder="Forge a new daily quest&hellip;"
+                 autocomplete="off" required>
+        </div>
+        <div class="field">
+          <label class="sr-only" for="questXp">XP reward</label>
+          <select id="questXp">
+            <option value="10">10 XP</option>
+            <option value="20" selected>20 XP</option>
+            <option value="30">30 XP</option>
+            <option value="50">50 XP</option>
+          </select>
+        </div>
+        <button class="btn btn--primary" type="submit">
+          <span aria-hidden="true">+</span> Add quest
+        </button>
+      </form>
+      <p class="form-hint">Custom quests reset each day, just like system quests.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>SoloLevel</span>
+    <span class="site-footer__dot" aria-hidden="true">&#9670;</span>
+    <span>Progress saved locally in your browser</span>
+  </footer>
+
+  <div id="toastStack" class="toast-stack" aria-live="polite" aria-atomic="false"></div>
+
+  <div id="levelUp" class="levelup" role="status" aria-live="assertive" aria-hidden="true">
+    <div class="levelup__card">
+      <div class="levelup__rings" aria-hidden="true"></div>
+      <p id="levelUpKicker" class="eyebrow">The system recognizes you</p>
+      <h2 id="levelUpHeadline" class="levelup__headline">Level up</h2>
+      <p id="levelUpLevel" class="levelup__level">Level 2</p>
+      <p id="levelUpRank" class="levelup__rank">E-Rank &middot; Awakened</p>
+      <button id="levelUpClose" class="btn btn--ghost" type="button">Continue</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
